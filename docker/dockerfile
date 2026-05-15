@@ -1,0 +1,12 @@
+FROM python:3.12-alpine
+
+WORKDIR /app
+
+COPY ./halocline/*.py /app/
+COPY ./halocline/docker/run.sh /app/
+COPY ./halocline/requirements.txt /app/
+RUN pip install --no-cache-dir -r requirements.txt
+
+RUN chmod +x /app/*.sh
+
+CMD ["/app/run.sh"]
