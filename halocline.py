@@ -119,12 +119,15 @@ def wunderground_current():
  
     return json.dumps({"observations": [cur]})
 
+def MBtoINHG(mb):
+    return mb * 0.02953
+    
 def MiPHtoKMH(miph):
     return round(miph * 1.609344, 2)
 
 def INHGtoMB(inch):
     return round(inch * 33.8637526, 2)
-    
+
 def INtoMM(inch):
     return round(inch * 25.4, 2)
     
